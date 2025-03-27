@@ -18,6 +18,9 @@ Write-invalidate protocols like MESI operate by invalidating all other cached co
 **Disadvantages:** High read miss rates when other processors access recently invalidated data and poor performance with producer-consumer patterns
 
 ### Write-Update Protocols (Dragon)
+
+![](https://github.com/shenyiq-cmu/adapt-cache-coherence/blob/main/dragon.png)
+
 Write-update protocols like Dragon broadcast updates to all caches containing copies of shared data, eliminating the need for re-reads. Dragon maintains states:
 * **Modified-Exclusive (M):** Block is modified, exclusive to this cache
 * **Shared-Modified (Sm):** Block is modified, copies exist in other caches
@@ -92,6 +95,8 @@ For Demo, we’d like to show the complexity of a generic program’s shared mem
 We selected the gem5 simulator for its flexibility in modifying cache coherence protocols, cycle-accurate simulation capabilities, extensive instrumentation, compatibility with our existing framework, and our familiarity with it from previous coursework. Simulations will run on ECE department machines, which provide sufficient computational resources.
 
 ## SCHEDULE
+
+<img src="https://github.com/shenyiq-cmu/adapt-cache-coherence/blob/main/schedule.png" width=50% height=50%>
 
 ## REFERENCE
 1. Anderson, Craig, and Anna R. Karlin. "Two adaptive hybrid cache coherency protocols." Proceedings. Second International Symposium on High-Performance Computer Architecture. IEEE, 1996.
