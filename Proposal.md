@@ -39,9 +39,11 @@ A key characteristic affecting protocol performance is the "block write run" - a
 Anderson and Karlin showed substantial variations in write-run distributions not only between applications but even between different cache blocks within the same application[1]. Many applications exhibit bimodal distributions with both very short and very long write runs, making neither pure protocol optimal. As Anderson and Karlin demonstrated in the paper, no single non-adaptive coherence protocol minimizes bus contention across all applications or even across all cache blocks within the same application[1].
 
 ### Hybrid and Adaptive Protocols
-Hybrid protocols attempt to combine advantages of both approaches. The "Competitive Protocol" (SR) uses a fixed invalidation threshold counter with each cache block. On an update, the counter decrements, and when it reaches zero, the block is invalidated in all other caches. The limitation of SR is using a single fixed threshold value for all blocks and applications. Two adaptive protocols address this:
-Random Walk (RW): Adjusts the invalidation threshold up or down based on observed write-run lengths
-Last-Three-Samples (LTS): Uses the history of the last three write runs to predict optimal threshold
+Hybrid protocols attempt to combine advantages of both approaches. The **"Competitive Protocol" (SR)** uses a fixed invalidation threshold counter with each cache block. On an update, the counter decrements, and when it reaches zero, the block is invalidated in all other caches. The limitation of SR is using a single fixed threshold value for all blocks and applications. Two adaptive protocols address this:
+
+1. **Random Walk (RW):** Adjusts the invalidation threshold up or down based on observed write-run lengths
+
+2. **Last-Three-Samples (LTS):** Uses the history of the last three write runs to predict optimal threshold
 
 
 ## THE CHALLENGE
@@ -54,38 +56,38 @@ Last-Three-Samples (LTS): Uses the history of the last three write runs to predi
 4. **Performance Metrics:** We'll track cache miss rates, bus transactions and bytes transferred to comprehensively evaluate protocol performance.
 
 ## RESOURCES
-Existing Code Base:
-ECE 18-740 cache coherence framework in gem5
+1. **Existing Code Base:**
+* ECE 18-740 cache coherence framework in gem5
 
-Reference Materials:
-"Two Adaptive Hybrid Cache Coherency Protocols" by Anderson and Karlin(https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=a7724974e2c9da30a637cf0ffc89c348d5e7f22a)
+2. **Reference Materials:**
+* "Two Adaptive Hybrid Cache Coherency Protocols" by Anderson and Karlin(https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=a7724974e2c9da30a637cf0ffc89c348d5e7f22a)
 
-Computational Resources:
-ECE department computing clusters
-Personal development machines
+3. **Computational Resources:**
+* ECE department computing clusters
+* Personal development machines
 
-Benchmarks:
-SPLASH-2 benchmark suite
+4. **Benchmarks:**
+* SPLASH-2 benchmark suite
 
 ## GOALS AND DELIVERABLES
 ### PLAN TO ACHIEVE
 
-1. Protocol Implementation:
+1. **Protocol Implementation:**
 * MESI write-invalidate protocol
 * Dragon write-update protocol
 * Static threshold hybrid protocol (SR)
 * Adaptive Random Walk (RW) protocol
 
-2. Evaluation Framework:
+2. **Evaluation Framework:**
 * Benchmark suite setup
 * Instrumentation for key metrics collection
 
-3. Performance Analysis:
+3. **Performance Analysis:**
 * Protocol comparison across benchmarks
 * Identification of workloads benefiting from adaptive approaches
 
 ### HOPE TO ACHIEVE
-Advanced Adaptive Protocol: Last-Three-Samples (LTS) protocol implementation
+1. **Advanced Adaptive Protocol:** Last-Three-Samples (LTS) protocol implementation
 
 ### DEMO
 For Demo, we’d like to show the complexity of a generic program’s shared memory access pattern. We want to demonstrate how our adaptive hybrid cache coherence protocol is better than pure-update and pure-invalidate protocols with benchmark results and by explaining in theories.
@@ -96,7 +98,7 @@ We selected the gem5 simulator for its flexibility in modifying cache coherence 
 
 ## SCHEDULE
 
-<img src="https://github.com/shenyiq-cmu/adapt-cache-coherence/blob/main/schedule.png" width=50% height=50%>
+<img src="https://github.com/shenyiq-cmu/adapt-cache-coherence/blob/main/schedule.png" width=60% height=60%>
 
 ## REFERENCE
 1. Anderson, Craig, and Anna R. Karlin. "Two adaptive hybrid cache coherency protocols." Proceedings. Second International Symposium on High-Performance Computer Architecture. IEEE, 1996.
