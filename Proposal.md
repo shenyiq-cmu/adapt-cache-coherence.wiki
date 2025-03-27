@@ -1,11 +1,11 @@
 # Cache Coherence Protocol Optimization: Adaptive Hybrid Approaches
 **Team:** Shenyi Qiao (shenyiq), Ziyue Li (ziyueli)
 
-**URL:** https://github.com/shenyiq-cmu/adapt-cache-coherence
+**URL:** https://github.com/shenyiq-cmu/adapt-cache-coherence/wiki/Proposal
 ## SUMMARY
-We propose to implement and evaluate adaptive hybrid cache coherence protocols for shared-memory multiprocessors. Our work is motivated by the observation that sharing patterns vary substantially between different programs and even between cache blocks within the same program. We will extend the ECE 18-740 cache coherence framework in gem5 to implement both write-invalidate (MESI) and write-update (Dragon) protocols, as well as two adaptive hybrid protocols: Static Threshold (SR) and Random Walk (RW). Through comprehensive evaluation, we aim to demonstrate how adaptive protocols can dynamically adjust to application behavior on a per-block basis, providing better performance than either pure protocol alone.
+Our work is motivated by the observation that sharing patterns vary substantially between different programs and even between cache blocks within the same program. We plan to implement both write-invalidate and write-update cache coherence protocols, as well as adaptive hybrid protocols on gem5. Through comprehensive evaluation, we aim to demonstrate how adaptive protocols can dynamically adjust to application behavior on a per-block basis, providing better performance than either pure protocol alone.
 ## BACKGROUND
-In bus-based multiprocessors, bus contention significantly affects program execution time as processors stall while waiting for bus access. For many applications, cache coherence transactions are the main source of this contention. As Anderson and Karlin demonstrated in the paper, no single non-adaptive coherence protocol minimizes bus contention across all applications or even across all cache blocks within the same application. To understand this problem more thoroughly, we must first examine the two primary approaches to cache coherence and their inherent trade-offs:
+In bus-based multiprocessors, bus contention significantly affects program execution time as processors stall while waiting for bus access. For many applications, cache coherence transactions are the main source of this contention. To understand this problem more thoroughly, we must first examine the two primary approaches to cache coherence and their inherent trade-offs:
 ### Write-Invalidate Protocols (MESI)
 Write-invalidate protocols like MESI operate by invalidating all other cached copies when a processor writes to shared data. The protocol maintains four states:
 * **Modified (M):** The block is present only in the current cache and has been modified
@@ -28,10 +28,12 @@ Write-update protocols like Dragon broadcast updates to all caches containing co
 
 **Disadvantages:** High bus bandwidth consumption with frequent updates and inefficient for long write sequences
 
+As you can see, both the write-invalidate and write-update protocols have the memory access patterns they are good at and those they are bad at. So, the performance of a cache coherence protocol really depends on the workload’s data sharing patterns.
+
 ### Block Write Runs and Protocol Performance
 A key characteristic affecting protocol performance is the "block write run" - a sequence of write references to a shared cache block uninterrupted by either an access from another processor or block replacement. The distribution of these write runs varies dramatically: Short write runs favor write-update protocols while long write runs favor write-invalidate protocols
 
-Anderson and Karlin showed substantial variations in write-run distributions not only between applications but even between different cache blocks within the same application. Many applications exhibit bimodal distributions with both very short and very long write runs, making neither pure protocol optimal.
+Anderson and Karlin showed substantial variations in write-run distributions not only between applications but even between different cache blocks within the same application[1]. Many applications exhibit bimodal distributions with both very short and very long write runs, making neither pure protocol optimal. As Anderson and Karlin demonstrated in the paper, no single non-adaptive coherence protocol minimizes bus contention across all applications or even across all cache blocks within the same application[1].
 
 ### Hybrid and Adaptive Protocols
 Hybrid protocols attempt to combine advantages of both approaches. The "Competitive Protocol" (SR) uses a fixed invalidation threshold counter with each cache block. On an update, the counter decrements, and when it reaches zero, the block is invalidated in all other caches. The limitation of SR is using a single fixed threshold value for all blocks and applications. Two adaptive protocols address this:
@@ -40,19 +42,13 @@ Last-Three-Samples (LTS): Uses the history of the last three write runs to predi
 
 
 ## THE CHALLENGE
-1. **Protocol Implementation:** We must extend the existing gem5 framework to support both base protocols (MESI and Dragon) and hybrid protocols.
+1. **Protocol Implementation:**  We must extend the existing gem5 framework to support both base protocols (MESI and Dragon) and hybrid protocols. The current framework supports only the implementation of a simplified write-invalidate cache coherence.
 
+2. **Workload Characterization:** Understanding sharing patterns and write run distributions across different workloads is essential for demonstrating protocol effectiveness.
 
-2. **Adaptive Mechanism Design:** Designing mechanisms that dynamically adjust between update and invalidate strategies based on runtime behavior requires capturing and analyzing access patterns for per-block decisions.
+3. **Adaptive Mechanism Design:** Designing mechanisms that dynamically adjust between update and invalidate strategies based on runtime behavior would require understanding access patterns for each block and experimenting with strategies.
 
-
-3. **Workload Characterization:** Understanding sharing patterns and write run distributions across different workloads is essential for demonstrating protocol effectiveness.
-
-
-4. **Performance Metrics:** We'll track cache miss rates, bus transactions, bytes transferred, execution time, and write run distributions to comprehensively evaluate protocol performance.
-
-
-5. **Threshold Calibration:** For hybrid protocols, determining appropriate thresholds for switching between strategies is crucial and workload-dependent.
+4. **Performance Metrics:** We'll track cache miss rates, bus transactions and bytes transferred to comprehensively evaluate protocol performance.
 
 ## RESOURCES
 Existing Code Base:
@@ -67,8 +63,6 @@ Personal development machines
 
 Benchmarks:
 SPLASH-2 benchmark suite
-PARSEC benchmark suite
-Synthetic benchmarks for specific sharing patterns
 
 ## GOALS AND DELIVERABLES
 ### PLAN TO ACHIEVE
@@ -90,7 +84,14 @@ Synthetic benchmarks for specific sharing patterns
 ### HOPE TO ACHIEVE
 Advanced Adaptive Protocol: Last-Three-Samples (LTS) protocol implementation
 
+### DEMO
+For Demo, we’d like to show the complexity of a generic program’s shared memory access pattern. We want to demonstrate how our adaptive hybrid cache coherence protocol is better than pure-update and pure-invalidate protocols with benchmark results and by explaining in theories.
+
+
 ## PLATFORM CHOICE
 We selected the gem5 simulator for its flexibility in modifying cache coherence protocols, cycle-accurate simulation capabilities, extensive instrumentation, compatibility with our existing framework, and our familiarity with it from previous coursework. Simulations will run on ECE department machines, which provide sufficient computational resources.
 
+## SCHEDULE
 
+## REFERENCE
+1. Anderson, Craig, and Anna R. Karlin. "Two adaptive hybrid cache coherency protocols." Proceedings. Second International Symposium on High-Performance Computer Architecture. IEEE, 1996.
