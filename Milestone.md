@@ -62,7 +62,7 @@ We'll present:
 
 ## Revised Project Schedule
 
-| **Dates **      | **Tasks **                                                                                                   | **Assignee**       |
+| **Dates**      | **Tasks**                                                                                                   | **Assignee**       |
 |-------------|----------------------------------------------------------------------------------------------------------|----------------|
 | **April 16-20** | Fix Dragon bugs and complete update-based protocol correctness tests                                     | Ziyue          |
 |             | Design benchmark tests for comparing pure invalidate-based vs update-based protocols                     | Ziyue          |
