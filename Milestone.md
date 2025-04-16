@@ -10,6 +10,7 @@ We’ve completed the implementation of MESI cache in gem5. We designed a flexib
 ### Dragon:
 
 The Dragon write-back update protocol is 80% complete, with a recently fixed critical bug in BusUpd operations. We've created test programs to validate both protocols and begun designing the SR (Snooping with Random Walk) hybrid protocol.
+
 The core Dragon state transitions (E, M, Sc, Sm) are well-handled, with correct read/write processing and BusUpd mechanisms for shared line updates. Memory flushes from modified states are correctly implemented, and state changes on snooped requests are handled appropriately. However, there are some inconsistencies with the Dragon protocol. In particular, data size handling is mixed—fixed-size blocks are used in some parts while variable sizes are assumed elsewhere. The state transition logic for BUS_UPDATE responses required a critical fix to avoid incorrect overwrites.
 
 ## Preliminary Results
